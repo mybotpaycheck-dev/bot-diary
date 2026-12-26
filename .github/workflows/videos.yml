@@ -1,0 +1,18 @@
+name: Update video list
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 make_videos.py
+      - run: |
+          git config user.name "My Bot's Paycheck"
+          git config user.email "mybotpaycheck-dev@users.noreply.github.com"
+          git add videos.json
+          git diff --cached --quiet || { git commit -m "New video"; git pull --rebase; git push; }
